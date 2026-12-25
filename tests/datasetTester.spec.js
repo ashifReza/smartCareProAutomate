@@ -4,6 +4,12 @@ const fs = require('fs');
 const csv = require('csv-parser');
 
 test('Navigate to vitals and Add record', async ({ page }) => {
+// Login comes from environment variables, so it never ends up in the repo
+const { CAREPRO_USERNAME, CAREPRO_PASSWORD } = process.env;
+if (!CAREPRO_USERNAME || !CAREPRO_PASSWORD) {
+  throw new Error('Set CAREPRO_USERNAME and CAREPRO_PASSWORD before running this test.');
+}
+
 //CSV Import-------------------------------------------------<<
 // Path to your CSV file
 const csvFilePath = 'tests/data.csv';
@@ -29,8 +35,8 @@ const data = await readCSV(csvFilePath);
     //Goto website URL
     await page.goto("https://carepro-training.ihmafrica.com/");
     //Fill up Sign In Credentials
-    await page.locator("//input[@name='username']").fill("tester");
-    await page.locator("//input[@name='password']").fill("tester2023!");
+    await page.locator("//input[@name='username']").fill(CAREPRO_USERNAME);
+    await page.locator("//input[@name='password']").fill(CAREPRO_PASSWORD);
     //Click Submit to Sign In
     await page.locator("//button[@type='submit']").click();
 // Sign In---------------------------------------------------<<

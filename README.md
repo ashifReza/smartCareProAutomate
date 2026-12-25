@@ -44,7 +44,13 @@ The objective of this test case is to automate the process of navigating to the 
 
 3. Place your `data.csv` file in the `tests` directory.
 
-4. Run the test script:
+4. Set your login as environment variables:
+   ```sh
+   export CAREPRO_USERNAME="your-username"
+   export CAREPRO_PASSWORD="your-password"
+   ```
+
+5. Run the test script:
    ```sh
    npx playwright test
    ```
@@ -57,7 +63,7 @@ The objective of this test case is to automate the process of navigating to the 
 
 2. **User Sign In**
    - The script navigates to the Health Records Website.
-   - It fills in the username and password fields with the credentials `"tester"` and `"tester2023!"`, respectively.
+   - It fills in the username and password from the `CAREPRO_USERNAME` and `CAREPRO_PASSWORD` environment variables.
    - It submits the login form to sign in to the website.
 
 3. **Facility Selection**
